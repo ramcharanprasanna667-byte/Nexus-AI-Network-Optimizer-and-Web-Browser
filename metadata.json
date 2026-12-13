@@ -1,0 +1,6 @@
+{
+  "name": "Veltrix — AI Network Optimizer & Nexus Browser",
+  "description": "Ultra-sleek Windows 10 & 11 PC optimization suite featuring AI Network Optimizer for low-latency gaming and Nexus Browser for ultra-low RAM browsing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
