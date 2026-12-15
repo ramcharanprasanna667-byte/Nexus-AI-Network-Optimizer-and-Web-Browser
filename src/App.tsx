@@ -28,7 +28,7 @@ const INITIAL_INSTALLERS: InstallerStatusMap = {
     uploaded: true,
     url: "https://github.com/ramcharanprasanna667-byte/Nexus-AI-Network-Optimizer-and-Web-Browser/releases/download/v1.0.0/NexusBrowserSetup.zip",
   },
-
+};
 
 const INITIAL_OOKLA_CONFIG: OoklaSpeedtestConfig = {
   embedUrl: null,
