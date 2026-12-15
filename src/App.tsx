@@ -22,11 +22,11 @@ import {
 const INITIAL_INSTALLERS: InstallerStatusMap = {
   optimizer: {
     uploaded: true,
-    url: "https://github.com/ramcharanprasanna667-byte/.../releases/download/.../NexusAIOptimizerSetup.zip",
+    url: "https://github.com/ramcharanprasanna667-byte/Nexus-AI-Network-Optimizer-and-Web-Browser/releases/download/v1.0.0/NexusAIOptimizerSetup.zip",
   },
   browser: {
     uploaded: true,
-    url: "https://github.com/ramcharanprasanna667-byte/.../releases/download/.../NexusBrowserSetup.zip",
+    url: "https://github.com/ramcharanprasanna667-byte/Nexus-AI-Network-Optimizer-and-Web-Browser/releases/download/v1.0.0/NexusBrowserSetup.zip",
   },
 
 
