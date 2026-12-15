@@ -51,16 +51,47 @@ export default function App() {
   } | null>(null);
 
   const fetchInstallers = useCallback(async () => {
-    try {
-      const res = await fetch('/api/installers', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = (await res.json()) as InstallerStatusMap;
-      setInstallers(data);
-    } catch {
-      // keep existing status on transient network failure
-    }
-  }, []);
+  try {
+    const res = await fetch('/api/installers', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = (await res.json()) as Partial<InstallerStatusMap>;
+    setInstallers((prev) => {
+      const optimizerUrl =
+        data.optimizer?.downloadUrl ||
+        prev.optimizer?.downloadUrl ||
+        INITIAL_INSTALLERS.optimizer.downloadUrl;
+      const browserUrl =
+        data.browser?.downloadUrl ||
+        prev.browser?.downloadUrl ||
+        INITIAL_INSTALLERS.browser.downloadUrl;
 
+      return {
+        optimizer: {
+          ...INITIAL_INSTALLERS.optimizer,
+          ...prev.optimizer,
+          ...data.optimizer,
+          uploaded:
+            INITIAL_INSTALLERS.optimizer.uploaded ||
+            Boolean(data.optimizer?.uploaded) ||
+            Boolean(optimizerUrl),
+          downloadUrl: optimizerUrl,
+        },
+        browser: {
+          ...INITIAL_INSTALLERS.browser,
+          ...prev.browser,
+          ...data.browser,
+          uploaded:
+            INITIAL_INSTALLERS.browser.uploaded ||
+            Boolean(data.browser?.uploaded) ||
+            Boolean(browserUrl),
+          downloadUrl: browserUrl,
+        },
+      };
+    });
+  } catch {
+    // keep existing status on transient network failure
+  }
+}, []);
   const fetchOoklaConfig = useCallback(async () => {
     try {
       const res = await fetch('/api/speedtest-config', { cache: 'no-store' });
