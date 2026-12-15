@@ -20,9 +20,15 @@ import {
 } from './utils/telemetry';
 
 const INITIAL_INSTALLERS: InstallerStatusMap = {
-  optimizer: { uploaded: false },
-  browser: { uploaded: false },
-};
+  optimizer: {
+    uploaded: true,
+    url: "https://github.com/ramcharanprasanna667-byte/.../releases/download/.../NexusAIOptimizerSetup.zip",
+  },
+  browser: {
+    uploaded: true,
+    url: "https://github.com/ramcharanprasanna667-byte/.../releases/download/.../NexusBrowserSetup.zip",
+  },
+
 
 const INITIAL_OOKLA_CONFIG: OoklaSpeedtestConfig = {
   embedUrl: null,
